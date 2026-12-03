@@ -76,6 +76,19 @@ export default function Contact() {
                                 Техническа координация; посещения след предварителна уговорка.
                             </p>
                         </div>
+
+                        <div className="border-t border-slate-800/80 pt-6">
+                            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                Телефон за директна връзка
+                            </span>
+
+                            <a
+                                href={`tel:${COMPANY_DETAILS.phoneRaw}`}
+                                className="mt-1.5 block w-fit text-base font-medium text-white transition-colors hover:text-blue-400"
+                            >
+                                {COMPANY_DETAILS.phone}
+                            </a>
+                        </div>
                     </div>
                 </div>
 

@@ -13,24 +13,21 @@ export default function CompanyDetails({
 
     return (
         <div
-            className={`flex flex-col justify-between rounded-xl border p-6 sm:p-7 transition-colors ${
-                isDark
-                    ? "border-slate-800 bg-slate-800/40 text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-900"
-            } ${className}`}
+            className={`flex flex-col justify-between rounded-xl border p-6 sm:p-7 transition-colors ${isDark
+                ? "border-slate-800 bg-slate-800/40 text-white"
+                : "border-slate-200 bg-slate-50 text-slate-900"
+                } ${className}`}
         >
             <div>
                 <span
-                    className={`text-xs font-semibold uppercase tracking-wider ${
-                        isDark ? "text-brand-accent" : "text-brand-primary"
-                    }`}
+                    className={`text-xs font-semibold uppercase tracking-wider ${isDark ? "text-brand-accent" : "text-brand-primary"
+                        }`}
                 >
                     Фирмена информация
                 </span>
                 <h3
-                    className={`mt-1 text-xl font-bold tracking-tight ${
-                        isDark ? "text-white" : "text-slate-900"
-                    }`}
+                    className={`mt-1 text-xl font-bold tracking-tight ${isDark ? "text-white" : "text-slate-900"
+                        }`}
                 >
                     {COMPANY_DETAILS.brandName}
                 </h3>
@@ -58,11 +55,22 @@ export default function CompanyDetails({
                     </span>
                     <a
                         href={`mailto:${COMPANY_DETAILS.email}`}
-                        className={`mt-1 inline-block font-medium hover:underline ${
-                            isDark ? "text-brand-accent" : "text-brand-primary"
-                        }`}
+                        className={`mt-1 inline-block font-medium hover:underline ${isDark ? "text-brand-accent" : "text-brand-primary"
+                            }`}
                     >
                         {COMPANY_DETAILS.email}
+                    </a>
+                </div>
+                <div className="pt-2">
+                    <span className={`block text-xs font-semibold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+                        Телефон за директна връзка
+                    </span>
+                    <a
+                        href={`tel:${COMPANY_DETAILS.phoneRaw}`}
+                        className={`mt-1 inline-block font-medium hover:underline ${isDark ? "text-brand-accent" : "text-brand-primary"
+                            }`}
+                    >
+                        {COMPANY_DETAILS.phone}
                     </a>
                 </div>
             </div>

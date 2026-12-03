@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { COMPANY_DETAILS } from "@/lib/company";
 import QuoteRequestModal from "./QuoteRequestModal";
 
 type NavItem = {
@@ -134,10 +135,18 @@ export default function MobileMenu({
                     </ul>
 
                     <div className="mt-6 border-t border-slate-100 pt-6">
+
                         <QuoteRequestModal
                             label="Поискай оферта"
                             className="w-full block text-center rounded-lg bg-brand-primary px-5 py-3 font-semibold text-white shadow hover:bg-blue-700 transition-colors"
                         />
+
+                        <a
+                            href={`tel:${COMPANY_DETAILS.phoneRaw}`}
+                            className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-3 font-medium text-brand-primary transition-colors hover:bg-blue-50"
+                        >
+                            <span>{COMPANY_DETAILS.phone}</span>
+                        </a>
                     </div>
                 </div>
             )}

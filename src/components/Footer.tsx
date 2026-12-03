@@ -79,6 +79,13 @@ export default function Footer() {
                             {COMPANY_DETAILS.email}
                         </a>
 
+                        <a
+                            href={`tel:${COMPANY_DETAILS.phoneRaw}`}
+                            className="mt-1.5 block w-fit font-medium text-brand-text transition-colors hover:text-brand-primary"
+                        >
+                            {COMPANY_DETAILS.phone}
+                        </a>
+
                         <div>
                             <p className="text-brand-text font-medium">
                                 {COMPANY_DETAILS.address}
@@ -87,6 +94,8 @@ export default function Footer() {
                                 За кореспонденция и координация. Посещения след уговорка.
                             </p>
                         </div>
+
+
                     </div>
                 </div>
             </div>
