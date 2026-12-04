@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
 
+  trailingSlash: true,
+
   reactCompiler: true,
 
   turbopack: {

@@ -77,21 +77,13 @@ export default function QuoteRequestModal({
     const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
     const [errorMessage, setErrorMessage] = useState<string>("");
 
-    // Formspree Public Form ID from environment
-    const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID;
-    const isFormConfigured = Boolean(formspreeId && formspreeId.trim() !== "" && formspreeId !== "YOUR_FORMSPREE_FORM_ID");
+
+    const isLocalBackendTest = process.env.NODE_ENV === "development";
 
     const modalTitleId = useId();
     const modalDescId = useId();
 
-    // Developer log if Formspree is not configured
-    useEffect(() => {
-        if (!isFormConfigured && process.env.NODE_ENV !== "production") {
-            console.warn(
-                "[Backup Solutions] Formspree form ID is not configured (NEXT_PUBLIC_FORMSPREE_FORM_ID). Form submission is disabled."
-            );
-        }
-    }, [isFormConfigured]);
+
 
     // Handle background scroll lock and autofocus on open
     useEffect(() => {
@@ -245,7 +237,7 @@ export default function QuoteRequestModal({
             return;
         }
 
-        if (!isFormConfigured) {
+        if (!isLocalBackendTest) {
             setSubmitStatus("error");
             setErrorMessage(
                 `Онлайн формата временно не приема заявки. Моля, свържете се с нас директно на ${COMPANY_DETAILS.phone} или ${COMPANY_DETAILS.email}.`
@@ -258,22 +250,23 @@ export default function QuoteRequestModal({
         setErrorMessage("");
 
         try {
-            const endpoint = `https://formspree.io/f/${formspreeId}`;
+            const endpoint = "http://localhost:8000/request-quote.php";
             const response = await fetch(endpoint, {
                 method: "POST",
                 headers: {
                     Accept: "application/json",
                     "Content-Type": "application/json",
                 },
+
                 body: JSON.stringify({
-                    name: form.fullName.trim(),
-                    company: form.company.trim() || "Не е посочена",
+                    fullName: form.fullName.trim(),
+                    company: form.company.trim(),
                     email: form.email.trim(),
-                    phone: form.phone.trim() || "Не е посочен",
-                    service: SERVICES_OPTIONS.find((s) => s.id === form.service)?.title || form.service,
+                    phone: form.phone.trim(),
+                    service: form.service,
                     description: form.description.trim(),
-                    submittedAt: new Date().toISOString(),
                 }),
+
             });
 
             if (response.ok) {
@@ -365,10 +358,13 @@ export default function QuoteRequestModal({
                             </svg>
                         </div>
                         <h3 className="mt-4 text-xl font-bold text-slate-900">
-                            Запитването е изпратено успешно!
+                            {/* Запитването е изпратено успешно!*/}
+                            Тестовата заявка е приета!
                         </h3>
                         <p className="mt-2 text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
-                            Благодарим ви. Ще се запознаем с параметрите на вашия обект и ще се свържем с вас възможно най-скоро.
+                            {/*Благодарим ви. Ще се запознаем с параметрите на вашия обект и ще се свържем с вас възможно най-скоро.*/}
+                            PHP API-то получи и валидира данните успешно.
+                            Имейл все още не е изпратен.
                         </p>
                         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
                             <button
@@ -591,7 +587,7 @@ export default function QuoteRequestModal({
                             </p>
 
                             {/* Unconfigured Form Notice */}
-                            {!isFormConfigured && (
+                            {!isLocalBackendTest && (
                                 <div className="rounded-lg bg-slate-50 border border-slate-200/90 p-3 text-xs text-slate-600 leading-relaxed">
                                     <span className="font-semibold text-slate-800">Забележка: </span>
                                     <span>
@@ -620,7 +616,7 @@ export default function QuoteRequestModal({
                                 </button>
                                 <button
                                     type="submit"
-                                    disabled={isSubmitting || !isFormConfigured}
+                                    disabled={isSubmitting || !isLocalBackendTest}
                                     className="inline-flex items-center justify-center rounded-lg bg-brand-primary px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                                 >
                                     {isSubmitting ? (
