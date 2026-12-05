@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Backup Solutions
+
+Corporate B2B website for **Backup Solutions** — an IT infrastructure, structured cabling, networking, and video surveillance company based in Burgas, Bulgaria.
+
+🌐 **Live Website:** [https://lan-bg.com](https://lan-bg.com)
+
+---
+
+## Overview
+
+Built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, designed for static export deployment alongside a lightweight **PHP** backend endpoint for handling quote requests via **PHPMailer**.
+
+### Key Features
+
+- **Service Pages & Mega Menu:** Dedicated pages for all four core services — Video Surveillance, Local Networking, Communication Equipment, and Maintenance — accessible through a 4-column desktop mega menu and responsive mobile navigation.
+- **Quote Request Modal (`QuoteRequestModal`):** Accessible, keyboard-navigable (ESC & focus trap) React Portal modal with client-side validation, loading/error/success states, and service pre-selection.
+- **Static Export Ready:** Configured to generate a static bundle (`STATIC_EXPORT=1`) compatible with shared hosting environments.
+- **PHP Quote Endpoint (`backend/request-quote.php`):** JSON API endpoint with server-side validation, strict method/content-type checks, local CORS support, and SMTP email delivery via PHPMailer.
+- **Company Info & Location:** Reusable company details (`CompanyDetails`), embedded location map (`LocationMap`), FAQ, project showcase, and privacy policy page.
+
+---
+
+## Tech Stack
+
+- **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
+- **Backend:** PHP, Composer, PHPMailer
+- **Tooling:** ESLint, React Compiler (`babel-plugin-react-compiler`)
+
+---
+
+## Project Structure
+
+```text
+├── backend/
+│   ├── composer.json          # PHPMailer dependency
+│   ├── request-quote.php      # Quote request JSON POST handler
+│   └── test-turnstile.php     # Turnstile verification test script
+├── public/                    # Static assets & images
+├── src/
+│   ├── app/
+│   │   ├── about/             # About page
+│   │   ├── privacy/           # Privacy policy page
+│   │   ├── projects/          # Projects page
+│   │   ├── services/          # Individual service pages
+│   │   │   ├── equipment/
+│   │   │   ├── maintenance/
+│   │   │   ├── networking/
+│   │   │   └── video-surveillance/
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx           # Home page
+│   ├── components/            # Reusable UI & layout components
+│   └── lib/
+│       └── company.ts         # Shared company details & service options
+└── next.config.ts
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20+
+- npm
+- PHP & Composer (for the backend quote endpoint)
+
+### Frontend Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Linting & Type Checking
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+```
 
-## Learn More
+### Production & Static Export Build
 
-To learn more about Next.js, take a look at the following resources:
+Standard Next.js build:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Static export (outputs to `out/`):
 
-## Deploy on Vercel
+```bash
+STATIC_EXPORT=1 npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Backend Setup
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+cd backend
+composer install
+```
