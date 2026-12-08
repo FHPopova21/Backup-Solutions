@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useId, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { COMPANY_DETAILS, SERVICES_OPTIONS } from "@/lib/company";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 
 const emptySubscribe = () => () => { };
 
@@ -76,10 +77,15 @@ export default function QuoteRequestModal({
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
     const [errorMessage, setErrorMessage] = useState<string>("");
+    const [turnstileToken, setTurnstileToken] =
+        useState<string | null>(null);
+    const turnstileRef = useRef<TurnstileInstance | null>(null);
+
+    const turnstileSiteKey =
+        process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 
-    const isLocalBackendTest = process.env.NODE_ENV === "development";
-
+    const isPhpBackendEnabled = true;
     const modalTitleId = useId();
     const modalDescId = useId();
 
@@ -237,11 +243,17 @@ export default function QuoteRequestModal({
             return;
         }
 
-        if (!isLocalBackendTest) {
+        if (!isPhpBackendEnabled) {
             setSubmitStatus("error");
             setErrorMessage(
                 `Онлайн формата временно не приема заявки. Моля, свържете се с нас директно на ${COMPANY_DETAILS.phone} или ${COMPANY_DETAILS.email}.`
             );
+            return;
+        }
+
+        if (!turnstileToken) {
+            setSubmitStatus("error");
+            setErrorMessage("Моля, изчакайте проверката за сигурност.");
             return;
         }
 
@@ -250,7 +262,10 @@ export default function QuoteRequestModal({
         setErrorMessage("");
 
         try {
-            const endpoint = "http://localhost:8000/request-quote.php";
+            const endpoint =
+                process.env.NODE_ENV === "development"
+                    ? "http://localhost:8000/request-quote.php"
+                    : "/api/request-quote.php";
             const response = await fetch(endpoint, {
                 method: "POST",
                 headers: {
@@ -265,6 +280,7 @@ export default function QuoteRequestModal({
                     phone: form.phone.trim(),
                     service: form.service,
                     description: form.description.trim(),
+                    turnstileToken: turnstileToken,
                 }),
 
             });
@@ -281,8 +297,9 @@ export default function QuoteRequestModal({
                 const data = await response.json().catch(() => null);
                 setSubmitStatus("error");
                 setErrorMessage(
+                    data?.message ||
                     data?.error ||
-                    "Възникна грешка при изпращането. Моля, опитайте отново или ни пишете на info@backupbg.net."
+                    "Възникна грешка при обработката на заявката."
                 );
             }
         } catch {
@@ -291,6 +308,8 @@ export default function QuoteRequestModal({
                 "Няма връзка със сървъра. Моля, свържете се с нас на info@backupbg.net."
             );
         } finally {
+            turnstileRef.current?.reset();
+            setTurnstileToken(null);
             setIsSubmitting(false);
         }
     };
@@ -363,8 +382,7 @@ export default function QuoteRequestModal({
                         </h3>
                         <p className="mt-2 text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
                             {/*Благодарим ви. Ще се запознаем с параметрите на вашия обект и ще се свържем с вас възможно най-скоро.*/}
-                            PHP API-то получи и валидира данните успешно.
-                            Имейл все още не е изпратен.
+                            Тестовото запитване е изпратено успешно към локалната поща.
                         </p>
                         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
                             <button
@@ -573,6 +591,45 @@ export default function QuoteRequestModal({
                                 </div>
                             </div>
 
+
+                            {turnstileSiteKey && (
+                                <div className="flex flex-col items-center gap-2">
+
+                                    <Turnstile
+                                        ref={turnstileRef}
+                                        siteKey={turnstileSiteKey}
+                                        onSuccess={(token) => {
+                                            console.log("Turnstile: token received");
+                                            setTurnstileToken(token);
+                                        }}
+                                        onExpire={() => {
+                                            console.warn("Turnstile: token expired");
+                                            setTurnstileToken(null);
+                                        }}
+                                        onError={(error) => {
+                                            console.error("Turnstile error:", error);
+                                            setTurnstileToken(null);
+                                        }}
+                                    />
+
+
+                                    {process.env.NODE_ENV === "development" && (
+                                        <p className="text-xs text-slate-500">
+                                            {turnstileToken
+                                                ? "Проверката е успешна."
+                                                : "Изчакване на проверка..."}
+                                        </p>
+                                    )}
+                                </div>
+                            )}
+
+
+                            {process.env.NODE_ENV === "development" && (
+                                <p className="text-xs text-red-500">
+                                    Turnstile key: {turnstileSiteKey ? "LOADED" : "MISSING"}
+                                </p>
+                            )}
+
                             {/* Privacy Policy Note */}
                             <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed pt-1">
                                 Изпращайки формата, се съгласявате данните ви да бъдат обработвани за целите на офертата съгласно нашата{" "}
@@ -587,7 +644,7 @@ export default function QuoteRequestModal({
                             </p>
 
                             {/* Unconfigured Form Notice */}
-                            {!isLocalBackendTest && (
+                            {!isPhpBackendEnabled && (
                                 <div className="rounded-lg bg-slate-50 border border-slate-200/90 p-3 text-xs text-slate-600 leading-relaxed">
                                     <span className="font-semibold text-slate-800">Забележка: </span>
                                     <span>
@@ -616,7 +673,7 @@ export default function QuoteRequestModal({
                                 </button>
                                 <button
                                     type="submit"
-                                    disabled={isSubmitting || !isLocalBackendTest}
+                                    disabled={isSubmitting || !isPhpBackendEnabled}
                                     className="inline-flex items-center justify-center rounded-lg bg-brand-primary px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                                 >
                                     {isSubmitting ? (

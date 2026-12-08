@@ -1,6 +1,8 @@
 <?php
 
-require __DIR__ . "/vendor/autoload.php";
+require_once __DIR__ . "/verify_turnstile.php";
+require_once __DIR__ . "/send-quote-email.php";
+require_once __DIR__ . "/rate-limit.php";
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -38,6 +40,36 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
     exit;
 }
+
+
+$ip = $_SERVER["REMOTE_ADDR"] ?? "";
+
+if ($ip === "") {
+    http_response_code(503);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Услугата временно не е достъпна."
+    ], JSON_UNESCAPED_UNICODE);
+
+    exit;
+}
+
+$rateLimit = checkRateLimit($ip, 5, 600);
+
+if (!$rateLimit["allowed"]) {
+    http_response_code(429);
+
+    header("Retry-After: " . (int) $rateLimit["retryAfter"]);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Твърде много опити. Моля, опитайте отново по-късно."
+    ], JSON_UNESCAPED_UNICODE);
+
+    exit;
+}
+
 
 $contentType = $_SERVER["CONTENT_TYPE"] ?? "";
 $mimeType = strtolower(trim(explode(";", $contentType)[0]));
@@ -210,8 +242,53 @@ if (
     exit;
 }
 
-// Данните са приети
+
+$turnstileToken = $data["turnstileToken"] ?? null;
+
+if (
+    !is_string($turnstileToken) ||
+    $turnstileToken === "" ||
+    !verifyTurnstile($turnstileToken)
+) {
+    http_response_code(403);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Неуспешна проверка за сигурност."
+    ], JSON_UNESCAPED_UNICODE);
+
+    exit;
+}
+
+
+$quote = [
+    "fullName" => trim($data["fullName"]),
+    "company" => trim($data["company"] ?? ""),
+    "email" => trim($data["email"]),
+    "phone" => trim($data["phone"] ?? ""),
+    "service" => $data["service"],
+    "description" => trim($data["description"])
+];
+
+// Опитваме да изпратим имейла.
+$emailSent = sendQuoteEmail($quote);
+
+if (!$emailSent) {
+    http_response_code(502);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Запитването не можа да бъде изпратено. Моля, опитайте отново."
+    ], JSON_UNESCAPED_UNICODE);
+
+    exit;
+}
+
+// Успех само ако SMTP сървърът е приел съобщението.
+http_response_code(200);
+
 echo json_encode([
     "success" => true,
-    "message" => "Данните са получени успешно!"
+    "message" => "Запитването е изпратено успешно!"
 ], JSON_UNESCAPED_UNICODE);
+
