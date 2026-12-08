@@ -377,12 +377,10 @@ export default function QuoteRequestModal({
                             </svg>
                         </div>
                         <h3 className="mt-4 text-xl font-bold text-slate-900">
-                            {/* Запитването е изпратено успешно!*/}
-                            Тестовата заявка е приета!
+                            Запитването е изпратено успешно!
                         </h3>
                         <p className="mt-2 text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
-                            {/*Благодарим ви. Ще се запознаем с параметрите на вашия обект и ще се свържем с вас възможно най-скоро.*/}
-                            Тестовото запитване е изпратено успешно към локалната поща.
+                            Благодарим ви. Ще се запознаем с параметрите на вашия обект и ще се свържем с вас възможно най-скоро.
                         </p>
                         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
                             <button
@@ -673,7 +671,11 @@ export default function QuoteRequestModal({
                                 </button>
                                 <button
                                     type="submit"
-                                    disabled={isSubmitting || !isPhpBackendEnabled}
+                                    disabled={
+                                        isSubmitting ||
+                                        !isPhpBackendEnabled ||
+                                        !turnstileToken
+                                    }
                                     className="inline-flex items-center justify-center rounded-lg bg-brand-primary px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                                 >
                                     {isSubmitting ? (

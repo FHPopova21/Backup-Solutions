@@ -53,8 +53,13 @@ function sendQuoteEmail(array $quote): bool
 
             $mail->Username = $username;
             $mail->Password = $password;
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-
+            if ($mail->Port === 465) {
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+            } elseif ($mail->Port === 587) {
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            } else {
+                throw new Exception("Unsupported SMTP port.");
+            }
         } else {
             // Разрешаваме SMTP без удостоверяване
             // единствено за локалния Mailpit
