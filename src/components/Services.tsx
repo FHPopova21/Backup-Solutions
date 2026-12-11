@@ -1,5 +1,4 @@
 import ServiceCard from "./ServiceCard";
-import IoTIcon from "./IoTIcon";
 
 const services = [
     {
@@ -30,8 +29,7 @@ const services = [
         id: "iot",
         title: "IoT и интелигентна автоматизация",
         description: "Интелигентен контрол на достъпа, автоматизация на осветление, входни и гаражни врати, решения за умни домове и хотели.",
-        image: "/images/services/iot-smart-home-placeholder.svg",
-        icon: <IoTIcon />,
+        image: "/images/services/iot-smart-home-hero.webp",
     },
 ];
 
@@ -52,7 +50,7 @@ export default function Services() {
                     Цялостни решения за сигурност, свързаност и надеждна работа на вашата техническа инфраструктура.
                 </p>
 
-                <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-6 lg:gap-x-10 lg:gap-y-14 2xl:gap-x-12 2xl:gap-y-16 3xl:gap-x-16 3xl:gap-y-20 4xl:gap-x-20 4xl:gap-y-24">
+                <div className="grid auto-rows-fr grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-6 lg:gap-x-10 lg:gap-y-14 2xl:gap-x-12 2xl:gap-y-16 3xl:gap-x-16 3xl:gap-y-20 4xl:gap-x-20 4xl:gap-y-24">
                     {services.map((service, index) => (
                     <div
                         key={service.id}
@@ -63,7 +61,6 @@ export default function Services() {
                         title={service.title}
                         description={service.description}
                         image={service.image}
-                        icon={service.icon}
                     />
                     </div>
                 ))}

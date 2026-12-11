@@ -19,10 +19,10 @@ export default function ServiceCard({
     icon,
 }: ServiceCardProps) {
     return (
-        <article className="group min-w-0">
+        <article className="group flex h-full min-w-0">
             <Link
-                href={`/services/${id}`}
-                className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
+                href={`/services/${id}/`}
+                className="flex h-full flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
             >
                 {/* Image */}
                 <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-100">
@@ -36,7 +36,7 @@ export default function ServiceCard({
                 </div>
 
                 {/* Content */}
-                <div className="pt-5 3xl:pt-6">
+                <div className="flex flex-1 flex-col pt-5 3xl:pt-6">
                     <h3 className="text-xl font-semibold tracking-tight text-slate-900 2xl:text-2xl 3xl:text-[1.65rem]">
                         {icon && (
                             <span className="mr-2 inline-flex h-7 w-7 align-middle text-brand-primary">
@@ -50,7 +50,7 @@ export default function ServiceCard({
                         {description}
                     </p>
 
-                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-primary transition-colors group-hover:text-blue-700 3xl:mt-5 3xl:text-base">
+                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-brand-primary transition-colors group-hover:text-blue-700 3xl:pt-5 3xl:text-base">
                         Научи повече
                         <span aria-hidden="true">→</span>
                     </span>

@@ -15,15 +15,22 @@ type ServiceFeature = {
 type ServicePageProps = {
     eyebrow?: string;
     title: string;
+    heroTitleContent?: ReactNode;
+    heroTitleClassName?: string;
     description: string;
     overview: string;
     serviceId?: ServiceId;
     image?: string;
+    imagePriority?: boolean;
+    imagePosition?: "center" | "right";
     features?: ServiceFeature[];
     overviewDetails?: string[];
     overviewTitle?: string;
+    overviewTitleContent?: ReactNode;
     faqs?: FAQItem[];
     overviewImage?: string;
+    overviewImageAlt?: string;
+    overviewLayout?: "stacked" | "side-by-side";
     featuresTitle?: string;
     featuresImage?: string;
     applications?: ApplicationItem[];
@@ -34,15 +41,22 @@ type ServicePageProps = {
 export default function ServicePageLayout({
     eyebrow = "Нашите услуги",
     title,
+    heroTitleContent,
+    heroTitleClassName,
     description,
     overview,
     serviceId,
     image,
+    imagePriority = false,
+    imagePosition = "center",
     features,
     overviewDetails,
     overviewTitle = "Какво предлагаме?",
+    overviewTitleContent,
     faqs,
     overviewImage,
+    overviewImageAlt,
+    overviewLayout = "stacked",
     featuresTitle = "Какво включва услугата?",
     featuresImage,
     applications,
@@ -58,7 +72,8 @@ export default function ServicePageLayout({
                         alt=""
                         fill
                         sizes="100vw"
-                        className="object-cover"
+                        priority={imagePriority}
+                        className={`object-cover ${imagePosition === "right" ? "object-right" : "object-center"}`}
                     />
                 )}
 
@@ -72,8 +87,8 @@ export default function ServicePageLayout({
                         {eyebrow}
                     </p>
 
-                    <h1 className="mb-6 text-[clamp(2rem,2.6vw+1rem,4.25rem)] font-bold leading-[1.12] tracking-tight">
-                        {title}
+                    <h1 className={`mb-6 text-[clamp(2rem,2.6vw+1rem,4.25rem)] font-bold leading-[1.12] tracking-tight ${heroTitleClassName ?? ""}`}>
+                        {heroTitleContent ?? title}
                     </h1>
 
                     <p className="max-w-[62ch] text-base leading-relaxed text-slate-200 sm:text-lg sm:leading-8 2xl:text-xl 3xl:text-2xl 3xl:leading-9">
@@ -95,59 +110,77 @@ export default function ServicePageLayout({
             {/* Overview Section */}
             <section className="bg-white py-16 sm:py-20 lg:py-24 2xl:py-28 3xl:py-36">
                 <div className="site-container">
-
-                    {/* Section heading */}
-                    <div className="mb-10 max-w-4xl lg:mb-12">
-                        <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
-                            За услугата
-                        </p>
-
-                        <h2 className="text-[clamp(1.875rem,2vw+1rem,3.25rem)] font-bold tracking-tight text-slate-900">
-                            {overviewTitle ?? "Повече за услугата"}
-                        </h2>
-                    </div>
-
-                    {/* Image + Text */}
-                    <div
-                        className={
-                            overviewImage
-                                ? "grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16"
-                                : "max-w-3xl"
-                        }
-                    >
-
-                        {overviewImage && (
+                    {overviewLayout === "side-by-side" && overviewImage ? (
+                        <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16">
+                            <div className="flex max-w-[65ch] flex-col justify-center">
+                                <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
+                                    За услугата
+                                </p>
+                                <h2 className="mb-6 text-[clamp(1.875rem,2vw+1rem,3.25rem)] font-bold tracking-tight text-slate-900">
+                                    {overviewTitleContent ?? overviewTitle ?? "Повече за услугата"}
+                                </h2>
+                                <p className="text-lg leading-8 text-brand-text 3xl:text-xl 3xl:leading-9">
+                                    {overview}
+                                </p>
+                                {overviewDetails && overviewDetails.length > 0 && (
+                                    <div className="mt-6 space-y-5">
+                                        {overviewDetails.map((paragraph, index) => (
+                                            <p key={index} className="leading-8 text-brand-text">
+                                                {paragraph}
+                                            </p>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
                             <div className="relative aspect-[4/3] min-h-[240px] overflow-hidden rounded-xl bg-slate-100 sm:min-h-[300px] lg:aspect-auto lg:min-h-[420px] 2xl:min-h-[480px] 3xl:min-h-[560px]">
                                 <Image
                                     src={overviewImage}
-                                    alt={overviewTitle ?? "Илюстрация на услугата"}
+                                    alt={overviewImageAlt ?? overviewTitle ?? "Илюстрация на услугата"}
                                     fill
                                     sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 50vw, (max-width: 2399px) 760px, 1140px"
                                     className="object-cover"
                                 />
                             </div>
-                        )}
-
-                        <div className="flex flex-col justify-center max-w-[65ch]">
-                            <p className="text-lg leading-8 text-brand-text 3xl:text-xl 3xl:leading-9">
-                                {overview}
-                            </p>
-
-                            {overviewDetails && overviewDetails.length > 0 && (
-                                <div className="mt-6 space-y-5">
-                                    {overviewDetails.map((paragraph, index) => (
-                                        <p
-                                            key={index}
-                                            className="leading-8 text-brand-text"
-                                        >
-                                            {paragraph}
-                                        </p>
-                                    ))}
-                                </div>
-                            )}
                         </div>
-
-                    </div>
+                    ) : (
+                        <>
+                            <div className="mb-10 max-w-4xl lg:mb-12">
+                                <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
+                                    За услугата
+                                </p>
+                                <h2 className="text-[clamp(1.875rem,2vw+1rem,3.25rem)] font-bold tracking-tight text-slate-900">
+                                    {overviewTitleContent ?? overviewTitle ?? "Повече за услугата"}
+                                </h2>
+                            </div>
+                            <div className={overviewImage ? "grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16" : "max-w-3xl"}>
+                                {overviewImage && (
+                                    <div className="relative aspect-[4/3] min-h-[240px] overflow-hidden rounded-xl bg-slate-100 sm:min-h-[300px] lg:aspect-auto lg:min-h-[420px] 2xl:min-h-[480px] 3xl:min-h-[560px]">
+                                        <Image
+                                            src={overviewImage}
+                                            alt={overviewImageAlt ?? overviewTitle ?? "Илюстрация на услугата"}
+                                            fill
+                                            sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 50vw, (max-width: 2399px) 760px, 1140px"
+                                            className="object-cover"
+                                        />
+                                    </div>
+                                )}
+                                <div className="flex max-w-[65ch] flex-col justify-center">
+                                    <p className="text-lg leading-8 text-brand-text 3xl:text-xl 3xl:leading-9">
+                                        {overview}
+                                    </p>
+                                    {overviewDetails && overviewDetails.length > 0 && (
+                                        <div className="mt-6 space-y-5">
+                                            {overviewDetails.map((paragraph, index) => (
+                                                <p key={index} className="leading-8 text-brand-text">
+                                                    {paragraph}
+                                                </p>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </>
+                    )}
                 </div>
             </section>
 

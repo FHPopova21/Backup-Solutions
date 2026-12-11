@@ -110,7 +110,7 @@ export default function Navbar() {
                                                     className={`min-w-0 xl:col-span-2 ${index === 3 ? "xl:col-start-2" : ""} ${index === 4 ? "xl:col-start-4" : ""}`}
                                                 >
                                                     <Link
-                                                        href={`/services/${service.id}`}
+                                                        href={`/services/${service.id}/`}
                                                         onClick={(e) => {
                                                             e.currentTarget.closest("details")?.removeAttribute("open");
                                                         }}

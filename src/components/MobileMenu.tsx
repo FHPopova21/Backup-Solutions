@@ -99,7 +99,7 @@ export default function MobileMenu({
                                             {dropdownServices.map((service) => (
                                                 <li key={service.id}>
                                                     <Link
-                                                        href={`/services/${service.id}`}
+                                                        href={`/services/${service.id}/`}
                                                         onClick={closeMenu}
                                                         className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-brand-text hover:bg-slate-50 hover:text-brand-primary transition-colors"
                                                     >
