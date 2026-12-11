@@ -10,16 +10,16 @@ type ServiceFAQProps = {
 
 export default function ServiceFAQ({ items }: ServiceFAQProps) {
     return (
-        <section className="bg-white py-20 lg:py-24">
-            <div className="mx-auto max-w-7xl px-6">
-                <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
+        <section className="bg-white py-16 sm:py-20 lg:py-24 2xl:py-28 3xl:py-36">
+            <div className="site-container">
+                <div className="grid gap-10 lg:grid-cols-2 lg:gap-20 2xl:gap-24 3xl:gap-28">
 
                     <div>
-                        <p className="mb-4 text-sm font-semibold uppercase text-brand-primary">
+                        <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
                             Полезна информация
                         </p>
 
-                        <h2 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+                        <h2 className="text-[clamp(1.875rem,2vw+1rem,3.25rem)] font-bold tracking-tight text-slate-900">
                             Често задавани въпроси
                         </h2>
                     </div>

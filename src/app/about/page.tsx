@@ -14,18 +14,18 @@ export default function AboutPage() {
     return (
         <main>
             {/* Introduction */}
-            <section className="bg-white py-20 lg:py-32">
-                <div className="mx-auto max-w-7xl px-6">
-                    <p className="mb-8 text-sm font-semibold uppercase tracking-wide text-brand-primary">
+            <section className="bg-white py-16 sm:py-20 lg:py-32 2xl:py-36 3xl:py-44">
+                <div className="site-container">
+                    <p className="mb-8 text-sm font-semibold uppercase tracking-wide text-brand-primary 3xl:text-base">
                         За Backup Solutions
                     </p>
 
-                    <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
-                        <h1 className="text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
+                    <div className="grid gap-10 lg:grid-cols-2 lg:gap-20 2xl:gap-24 3xl:gap-28">
+                        <h1 className="text-[clamp(2rem,2.8vw+1rem,4.5rem)] font-bold leading-tight tracking-tight text-slate-900">
                             Свързваме технологиите с реалните нужди.
                         </h1>
 
-                        <div className="space-y-6 text-lg leading-8 text-brand-text">
+                        <div className="max-w-[62ch] space-y-6 text-base leading-relaxed text-brand-text sm:text-lg sm:leading-8 2xl:text-xl 3xl:text-2xl 3xl:leading-9">
                             <p>
                                 Backup Solutions предлага решения в областта
                                 на видеонаблюдението, локалните мрежи,
@@ -44,14 +44,14 @@ export default function AboutPage() {
 
             {/* Visual slideshow */}
             <section className="bg-white">
-                <div className="mx-auto max-w-5xl px-6">
+                <div className="site-container">
                     <AboutSlideshow />
                 </div>
             </section>
 
             {/* Company approach */}
-            <section className="bg-white py-20 lg:py-28">
-                <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2 lg:gap-20">
+            <section className="bg-white py-16 sm:py-20 lg:py-28 2xl:py-32 3xl:py-40">
+                <div className="site-container grid gap-10 lg:grid-cols-2 lg:gap-20 2xl:gap-24 3xl:gap-28">
                     <div>
                         <p className="mb-5 text-sm font-semibold uppercase text-brand-primary">
                             Нашата дейност
@@ -79,8 +79,8 @@ export default function AboutPage() {
             </section>
 
             {/* Call to action */}
-            <section className="bg-slate-950 py-20 lg:py-24">
-                <div className="mx-auto flex max-w-7xl flex-col items-start gap-8 px-6 lg:flex-row lg:items-center lg:justify-between">
+            <section className="bg-slate-950 py-16 sm:py-20 lg:py-24 2xl:py-28">
+                <div className="site-container flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
                     <div>
                         <p className="mb-4 text-sm font-semibold uppercase text-brand-accent">
                             Свържете се с нас

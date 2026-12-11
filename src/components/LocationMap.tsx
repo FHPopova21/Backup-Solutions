@@ -70,7 +70,7 @@ export default function LocationMap({
                 </div>
 
                 {/* Direct Map Display */}
-                <div className="relative w-full overflow-hidden rounded-lg border border-slate-700/60 bg-slate-900 shadow-inner h-[280px] sm:h-[320px] lg:h-[340px]">
+                <div className="relative w-full overflow-hidden rounded-lg border border-slate-700/60 bg-slate-900 shadow-inner h-[260px] sm:h-[320px] lg:h-[340px] 2xl:h-[400px] 3xl:h-[480px] 4xl:h-[540px]">
                     <iframe
                         src={COMPANY_DETAILS.googleMapsEmbedUrl}
                         width="100%"

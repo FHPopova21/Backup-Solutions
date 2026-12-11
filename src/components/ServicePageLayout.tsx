@@ -5,6 +5,7 @@ import ServiceApplications, {
     type ApplicationItem,
 } from "./ServiceApplications";
 import type { ReactNode } from "react";
+import type { ServiceId } from "@/lib/company";
 
 type ServiceFeature = {
     title: string;
@@ -12,10 +13,11 @@ type ServiceFeature = {
 };
 
 type ServicePageProps = {
+    eyebrow?: string;
     title: string;
     description: string;
     overview: string;
-    serviceId?: string;
+    serviceId?: ServiceId;
     image?: string;
     features?: ServiceFeature[];
     overviewDetails?: string[];
@@ -30,6 +32,7 @@ type ServicePageProps = {
 
 
 export default function ServicePageLayout({
+    eyebrow = "Нашите услуги",
     title,
     description,
     overview,
@@ -47,7 +50,7 @@ export default function ServicePageLayout({
 }: ServicePageProps) {
     return (
         <main>
-            <section className="relative isolate overflow-hidden bg-slate-900 py-24 text-white">
+            <section className="relative isolate overflow-hidden bg-slate-900 py-16 text-white sm:py-20 lg:py-24 2xl:py-28 3xl:py-36">
 
                 {image && (
                     <Image
@@ -64,16 +67,16 @@ export default function ServicePageLayout({
                     className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/35"
                 />
 
-                <div className="relative z-10 mx-auto max-w-7xl px-6">
+                <div className="site-container relative z-10">
                     <p className="mb-4 text-sm font-semibold uppercase text-brand-accent">
-                        Нашите услуги
+                        {eyebrow}
                     </p>
 
-                    <h1 className="mb-6 text-5xl font-bold">
+                    <h1 className="mb-6 text-[clamp(2rem,2.6vw+1rem,4.25rem)] font-bold leading-[1.12] tracking-tight">
                         {title}
                     </h1>
 
-                    <p className="max-w-2xl text-lg leading-8 text-slate-200">
+                    <p className="max-w-[62ch] text-base leading-relaxed text-slate-200 sm:text-lg sm:leading-8 2xl:text-xl 3xl:text-2xl 3xl:leading-9">
                         {description}
                     </p>
 
@@ -90,16 +93,16 @@ export default function ServicePageLayout({
 
 
             {/* Overview Section */}
-            <section className="bg-white py-20 lg:py-24">
-                <div className="mx-auto max-w-7xl px-6">
+            <section className="bg-white py-16 sm:py-20 lg:py-24 2xl:py-28 3xl:py-36">
+                <div className="site-container">
 
                     {/* Section heading */}
                     <div className="mb-10 max-w-4xl lg:mb-12">
-                        <p className="mb-4 text-sm font-semibold uppercase text-brand-primary">
+                        <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
                             За услугата
                         </p>
 
-                        <h2 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+                        <h2 className="text-[clamp(1.875rem,2vw+1rem,3.25rem)] font-bold tracking-tight text-slate-900">
                             {overviewTitle ?? "Повече за услугата"}
                         </h2>
                     </div>
@@ -114,19 +117,19 @@ export default function ServicePageLayout({
                     >
 
                         {overviewImage && (
-                            <div className="relative aspect-[4/3] min-h-[300px] overflow-hidden rounded-xl bg-slate-100 lg:aspect-auto lg:min-h-[420px]">
+                            <div className="relative aspect-[4/3] min-h-[240px] overflow-hidden rounded-xl bg-slate-100 sm:min-h-[300px] lg:aspect-auto lg:min-h-[420px] 2xl:min-h-[480px] 3xl:min-h-[560px]">
                                 <Image
                                     src={overviewImage}
                                     alt={overviewTitle ?? "Илюстрация на услугата"}
                                     fill
-                                    sizes="(max-width: 1023px) 100vw, 50vw"
+                                    sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 50vw, (max-width: 2399px) 760px, 1140px"
                                     className="object-cover"
                                 />
                             </div>
                         )}
 
-                        <div className="flex flex-col justify-center">
-                            <p className="text-lg leading-8 text-brand-text">
+                        <div className="flex flex-col justify-center max-w-[65ch]">
+                            <p className="text-lg leading-8 text-brand-text 3xl:text-xl 3xl:leading-9">
                                 {overview}
                             </p>
 
@@ -152,13 +155,13 @@ export default function ServicePageLayout({
 
 
             {features && features.length > 0 && (
-                <section className="bg-slate-50 py-24">
-                    <div className="mx-auto max-w-7xl px-6">
-                        <p className="mb-4 text-sm font-semibold uppercase text-brand-primary">
+                <section className="bg-slate-50 py-16 sm:py-20 lg:py-24 2xl:py-28 3xl:py-36">
+                    <div className="site-container">
+                        <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
                             Нашите решения
                         </p>
 
-                        <h2 className="mb-12 text-4xl font-bold tracking-tight text-slate-900">
+                        <h2 className="mb-10 text-[clamp(1.875rem,2vw+1rem,3.25rem)] font-bold tracking-tight text-slate-900 sm:mb-12">
                             {featuresTitle}
                         </h2>
 
@@ -201,12 +204,12 @@ export default function ServicePageLayout({
                             {/* Technical Photograph */}
                             {featuresImage && (
 
-                                <div className="relative h-[380px] overflow-hidden rounded-xl bg-slate-200 lg:sticky lg:top-24 lg:h-[560px] lg:self-start">
+                                <div className="relative h-[280px] overflow-hidden rounded-xl bg-slate-200 sm:h-[380px] lg:sticky lg:top-24 lg:h-[560px] lg:self-start 2xl:h-[620px] 3xl:h-[700px]">
                                     <Image
                                         src={featuresImage}
                                         alt="Техническа работа по мрежова инфраструктура"
                                         fill
-                                        sizes="(max-width: 1023px) 100vw, 50vw"
+                                        sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 50vw, (max-width: 2399px) 760px, 1140px"
                                         className="object-cover object-center"
                                     />
                                 </div>

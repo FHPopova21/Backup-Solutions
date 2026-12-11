@@ -1,5 +1,15 @@
+export const SERVICE_IDS = [
+    "video-surveillance",
+    "networking",
+    "equipment",
+    "maintenance",
+    "iot",
+] as const;
+
+export type ServiceId = (typeof SERVICE_IDS)[number];
+
 export interface ServiceOption {
-    id: string;
+    id: ServiceId;
     title: string;
     description: string;
 }
@@ -24,6 +34,11 @@ export const SERVICES_OPTIONS: ServiceOption[] = [
         id: "maintenance",
         title: "Абонаментно обслужване",
         description: "Периодична профилактика, диагностика и техническа поддръжка.",
+    },
+    {
+        id: "iot",
+        title: "IoT и интелигентна автоматизация",
+        description: "Интелигентен контрол на достъпа, осветлението и автоматизирани пространства.",
     },
 ];
 

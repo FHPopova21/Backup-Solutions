@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Временна илюстрация на интелигентна хотелска брава</title>
+  <desc id="desc">Графична илюстрация на врата с електронна брава и символ за достъп.</desc>
+  <rect width="960" height="600" fill="#eaf2ff"/>
+  <rect x="310" y="58" width="340" height="484" rx="18" fill="#fff" stroke="#9bc9ff" stroke-width="8"/>
+  <circle cx="568" cy="310" r="13" fill="#2563eb"/>
+  <rect x="520" y="214" width="82" height="138" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="8"/>
+  <path d="M545 273v-18a16 16 0 0 1 32 0v18" fill="none" stroke="#2563eb" stroke-width="9"/>
+  <circle cx="561" cy="300" r="8" fill="#2563eb"/>
+  <rect x="44" y="500" width="258" height="54" rx="27" fill="#fff"/>
+  <text x="173" y="535" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#2563eb">ВРЕМЕННА ИЛЮСТРАЦИЯ</text>
+</svg>

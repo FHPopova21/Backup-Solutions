@@ -12,7 +12,7 @@ Built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, desig
 
 ### Key Features
 
-- **Service Pages & Mega Menu:** Dedicated pages for all four core services — Video Surveillance, Local Networking, Communication Equipment, and Maintenance — accessible through a 4-column desktop mega menu and responsive mobile navigation.
+- **Service Pages & Mega Menu:** Dedicated pages for five core services — Video Surveillance, Local Networking, Communication Equipment, Maintenance, and IoT & Smart Automation — accessible through the desktop mega menu and responsive mobile navigation.
 - **Quote Request Modal (`QuoteRequestModal`):** Accessible, keyboard-navigable (ESC & focus trap) React Portal modal with client-side validation, loading/error/success states, and service pre-selection.
 - **Static Export Ready:** Configured to generate a static bundle (`STATIC_EXPORT=1`) compatible with shared hosting environments.
 - **PHP Quote Endpoint (`backend/request-quote.php`):** JSON API endpoint with server-side validation, strict method/content-type checks, local CORS support, and SMTP email delivery via PHPMailer.
@@ -42,6 +42,7 @@ Built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, desig
 │   │   ├── privacy/           # Privacy policy page
 │   │   ├── projects/          # Projects page
 │   │   ├── services/          # Individual service pages
+│   │   │   ├── iot/
 │   │   │   ├── equipment/
 │   │   │   ├── maintenance/
 │   │   │   ├── networking/

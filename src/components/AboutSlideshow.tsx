@@ -42,7 +42,7 @@ export default function AboutSlideshow() {
     }, [activeIndex]);
 
     return (
-        <div className="relative h-[250px] overflow-hidden bg-slate-100 sm:h-[340px] lg:h-[440px]">
+        <div className="relative h-[240px] overflow-hidden rounded-xl bg-slate-100 sm:h-[340px] lg:h-[460px] 2xl:h-[540px] 3xl:h-[680px] 4xl:h-[760px]">
 
             {/* Smooth crossfade images */}
             {slides.map((slide, index) => (
@@ -58,7 +58,7 @@ export default function AboutSlideshow() {
                         src={slide.src}
                         alt={slide.alt}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1152px"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, (max-width: 1535px) 1024px, (max-width: 2399px) 1400px, 1800px"
                         className="object-cover object-center"
                         priority={index === 0}
                         loading={index === 0 ? undefined : "eager"}

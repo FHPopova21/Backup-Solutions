@@ -15,34 +15,34 @@ export default function ServiceApplications({
     items,
 }: ServiceApplicationsProps) {
     return (
-        <section className="bg-white py-20 lg:py-28">
-            <div className="mx-auto max-w-7xl px-6">
+        <section className="bg-white py-16 sm:py-20 lg:py-28 2xl:py-32 3xl:py-40">
+            <div className="site-container">
 
                 <div className="mb-12">
-                    <p className="mb-4 text-sm font-semibold uppercase text-brand-primary">
+                    <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
                         Приложения
                     </p>
 
-                    <h2 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+                    <h2 className="text-[clamp(1.875rem,2vw+1rem,3.25rem)] font-bold tracking-tight text-slate-900">
                         Къде се използват тези системи?
                     </h2>
                 </div>
 
-                <div className="grid gap-5 lg:grid-cols-2 lg:grid-rows-2">
+                <div className="grid gap-5 lg:grid-cols-2 lg:grid-rows-2 2xl:gap-6 3xl:gap-8">
                     {items.map((item, index) => (
                         <article
                             key={item.title}
                             className={
                                 index === 0
-                                    ? "group relative isolate min-h-[420px] overflow-hidden rounded-xl lg:row-span-2 lg:min-h-[620px]"
-                                    : "group relative isolate min-h-[290px] overflow-hidden rounded-xl"
+                                    ? "group relative isolate min-h-[320px] overflow-hidden rounded-xl sm:min-h-[420px] lg:row-span-2 lg:min-h-[620px] 2xl:min-h-[680px] 3xl:min-h-[760px]"
+                                    : "group relative isolate min-h-[250px] overflow-hidden rounded-xl sm:min-h-[290px] 2xl:min-h-[330px] 3xl:min-h-[364px]"
                             }
                         >
                             <Image
                                 src={item.image}
                                 alt=""
                                 fill
-                                sizes="(max-width: 1023px) 100vw, 50vw"
+                                sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 50vw, (max-width: 2399px) 760px, 1140px"
                                 className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
                             />
 

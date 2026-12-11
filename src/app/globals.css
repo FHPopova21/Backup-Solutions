@@ -24,16 +24,76 @@
   --color-brand-primary: #2563EB;
   --color-brand-text: #374151;
   --color-brand-accent: #9BC9FF;
+  --breakpoint-3xl: 150rem;
+  --breakpoint-4xl: 200rem;
 }
 
 
+
+html {
+  scroll-padding-top: 5rem;
+  overflow-x: clip;
+}
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
 }
 
-html {
-  scroll-padding-top: 5rem;
+@layer components {
+  .site-container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .site-container {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .site-container {
+      max-width: 90rem;
+      padding-inline: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .site-container {
+      max-width: 98rem; /* ~1568px outer (~1472px content) at 1920px */
+      padding-inline: 3rem;
+    }
+  }
+
+  @media (min-width: 2400px) {
+    .site-container {
+      max-width: 112.5rem; /* 1800px at 2560px QHD */
+      padding-inline: 3.5rem;
+    }
+  }
+
+  @media (min-width: 3000px) {
+    .site-container {
+      max-width: 137.5rem; /* 2200px at 3440px Ultrawide */
+      padding-inline: 4rem;
+    }
+  }
+
+  @media (min-width: 3600px) {
+    .site-container {
+      max-width: 150rem; /* 2400px at 3840px 4K */
+      padding-inline: 4.5rem;
+    }
+  }
 }

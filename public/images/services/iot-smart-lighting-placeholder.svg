@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Временна илюстрация на интелигентно осветление</title>
+  <desc id="desc">Графична илюстрация на свързана лампа с автоматизирано управление.</desc>
+  <rect width="960" height="600" fill="#f1f6ff"/>
+  <circle cx="480" cy="280" r="194" fill="#dbeafe"/>
+  <path d="M365 245a115 115 0 1 1 230 0c0 52-31 76-53 111h-124c-22-35-53-59-53-111z" fill="#fff" stroke="#2563eb" stroke-width="10"/>
+  <path d="M425 365h110v52H425zm13 66h84v36h-84z" fill="#9bc9ff" stroke="#2563eb" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M480 70v52m-182 22 37 37m290-37-37 37m-236 74h-52m360 0h-52" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+  <rect x="44" y="500" width="258" height="54" rx="27" fill="#fff"/>
+  <text x="173" y="535" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#2563eb">ВРЕМЕННА ИЛЮСТРАЦИЯ</text>
+</svg>

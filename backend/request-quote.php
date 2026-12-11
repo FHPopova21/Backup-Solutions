@@ -178,7 +178,8 @@ $allowedServices = [
     "video-surveillance",
     "networking",
     "maintenance",
-    "equipment"
+    "equipment",
+    "iot"
 ];
 
 if (

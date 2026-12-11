@@ -1,4 +1,5 @@
 import ServiceCard from "./ServiceCard";
+import IoTIcon from "./IoTIcon";
 
 const services = [
     {
@@ -25,33 +26,46 @@ const services = [
         description: "Периодична техническа профилактика и диагностика за своевременно установяване на възможни неизправности и поддържане на системите в изправност.",
         image: "/images/services/maintenance.jpg",
     },
+    {
+        id: "iot",
+        title: "IoT и интелигентна автоматизация",
+        description: "Интелигентен контрол на достъпа, автоматизация на осветление, входни и гаражни врати, решения за умни домове и хотели.",
+        image: "/images/services/iot-smart-home-placeholder.svg",
+        icon: <IoTIcon />,
+    },
 ];
 
 export default function Services() {
     return (
-        <section id="services" className="bg-white py-24">
-            <div className="mx-auto max-w-7xl px-6">
+        <section id="services" className="bg-white py-16 sm:py-20 lg:py-24 2xl:py-28 3xl:py-36 4xl:py-44">
+            <div className="site-container">
 
-                <p className="mb-4 text-sm font-semibold uppercase text-[#2563EB]">
+                <p className="mb-4 text-sm font-semibold uppercase text-[#2563EB] 3xl:text-base">
                     Какво предлагаме
                 </p>
 
-                <h2 className="mb-4 text-4xl font-bold text-[#111827]">
+                <h2 className="mb-4 text-[clamp(1.875rem,2vw+1rem,3.25rem)] font-bold leading-tight text-[#111827]">
                     Нашите услуги
                 </h2>
 
-                <p className="mb-12 text-[#64748B]">
+                <p className="mb-10 max-w-[62ch] text-[#64748B] sm:mb-12 2xl:text-lg 3xl:mb-16 3xl:text-xl 3xl:leading-8">
                     Цялостни решения за сигурност, свързаност и надеждна работа на вашата техническа инфраструктура.
                 </p>
 
-                <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2">                    {services.map((service) => (
-                    < ServiceCard
+                <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-6 lg:gap-x-10 lg:gap-y-14 2xl:gap-x-12 2xl:gap-y-16 3xl:gap-x-16 3xl:gap-y-20 4xl:gap-x-20 4xl:gap-y-24">
+                    {services.map((service, index) => (
+                    <div
                         key={service.id}
+                        className={`min-w-0 md:col-span-3 xl:col-span-2 ${index === 4 ? "md:col-start-2 xl:col-start-4" : index === 3 ? "xl:col-start-2" : ""}`}
+                    >
+                    <ServiceCard
                         id={service.id}
                         title={service.title}
                         description={service.description}
                         image={service.image}
+                        icon={service.icon}
                     />
+                    </div>
                 ))}
                 </div>
 

@@ -30,25 +30,25 @@ const equipment = [
 
 export default function EquipmentShowcase() {
     return (
-        <section className="bg-white py-20 lg:py-28">
-            <div className="mx-auto max-w-7xl px-6">
+        <section className="bg-white py-16 sm:py-20 lg:py-28 2xl:py-32 3xl:py-40">
+            <div className="site-container">
                 <div className="mb-12 max-w-3xl">
-                    <p className="mb-4 text-sm font-semibold uppercase text-brand-primary">
+                    <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
                         Технологии и оборудване
                     </p>
 
-                    <h2 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+                    <h2 className="text-[clamp(1.875rem,2vw+1rem,3.25rem)] font-bold tracking-tight text-slate-900">
                         Оборудването зад надеждната свързаност
                     </h2>
 
-                    <p className="mt-5 leading-8 text-brand-text">
+                    <p className="mt-5 max-w-[60ch] leading-8 text-brand-text 3xl:text-lg">
                         Различните комуникационни устройства изпълняват
                         специфични функции при изграждането и управлението
                         на мрежовата инфраструктура.
                     </p>
                 </div>
 
-                <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
+                <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-x-10 lg:gap-y-14 2xl:gap-x-12 2xl:gap-y-16 3xl:gap-x-16 3xl:gap-y-20">
                     {equipment.map((item) => (
                         <article key={item.title} className="group">
                             <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-100">
@@ -56,7 +56,7 @@ export default function EquipmentShowcase() {
                                     src={item.image}
                                     alt={item.title}
                                     fill
-                                    sizes="(max-width: 767px) 100vw, 50vw"
+                                    sizes="(max-width: 767px) 100vw, (max-width: 1535px) 50vw, (max-width: 2399px) 760px, 1140px"
                                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                                 />
                             </div>

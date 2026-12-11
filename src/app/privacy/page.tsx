@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
     return (
-        <main className="bg-white py-16 lg:py-24">
-            <div className="mx-auto max-w-4xl px-6">
+        <main className="bg-white py-14 sm:py-16 lg:py-24">
+            <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 2xl:max-w-5xl">
                 {/* Breadcrumb */}
                 <nav aria-label="Навигационна пътека" className="mb-6 text-sm text-slate-500">
                     <Link href="/" className="hover:text-brand-primary">

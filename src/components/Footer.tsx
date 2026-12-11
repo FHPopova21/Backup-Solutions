@@ -9,17 +9,17 @@ const companyLinks = [
 export default function Footer() {
     return (
         <footer className="border-t border-slate-200 bg-slate-50">
-            <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_1.2fr] xl:gap-12">
+            <div className="site-container grid gap-10 py-14 sm:gap-12 sm:py-16 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_1.2fr] xl:gap-12 2xl:gap-16 2xl:py-20 3xl:gap-20 3xl:py-24">
                 {/* Company info */}
                 <div>
                     <Link
                         href="/"
-                        className="text-2xl font-bold tracking-tight text-slate-900"
+                        className="text-2xl font-bold tracking-tight text-slate-900 3xl:text-3xl"
                     >
                         Backup <span className="text-brand-primary">Solutions</span>
                     </Link>
 
-                    <p className="mt-5 max-w-sm leading-7 text-brand-text">
+                    <p className="mt-5 max-w-sm leading-7 text-brand-text 3xl:max-w-md 3xl:text-base 3xl:leading-8">
                         Решения за видеонаблюдение, комуникационна
                         инфраструктура и техническо обслужване на вашия бизнес.
                     </p>
@@ -27,7 +27,7 @@ export default function Footer() {
 
                 {/* Company links */}
                 <nav aria-label="Компания">
-                    <h3 className="mb-6 font-semibold text-slate-900">
+                    <h3 className="mb-6 font-semibold text-slate-900 3xl:text-lg">
                         Компания
                     </h3>
 
@@ -36,7 +36,7 @@ export default function Footer() {
                             <li key={item.href}>
                                 <Link
                                     href={item.href}
-                                    className="text-sm text-brand-text transition-colors hover:text-brand-primary"
+                                    className="text-sm text-brand-text transition-colors hover:text-brand-primary 3xl:text-base"
                                 >
                                     {item.label}
                                 </Link>
@@ -47,7 +47,7 @@ export default function Footer() {
 
                 {/* Services */}
                 <nav aria-label="Услуги">
-                    <h3 className="mb-6 font-semibold text-slate-900">
+                    <h3 className="mb-6 font-semibold text-slate-900 3xl:text-lg">
                         Услуги
                     </h3>
 
@@ -56,7 +56,7 @@ export default function Footer() {
                             <li key={service.id}>
                                 <Link
                                     href={`/services/${service.id}`}
-                                    className="text-sm text-brand-text transition-colors hover:text-brand-primary"
+                                    className="text-sm text-brand-text transition-colors hover:text-brand-primary 3xl:text-base"
                                 >
                                     {service.title}
                                 </Link>
@@ -67,11 +67,11 @@ export default function Footer() {
 
                 {/* Contacts */}
                 <div>
-                    <h3 className="mb-6 font-semibold text-slate-900">
+                    <h3 className="mb-6 font-semibold text-slate-900 3xl:text-lg">
                         Контакти
                     </h3>
 
-                    <div className="flex flex-col items-start gap-3.5 text-sm">
+                    <div className="flex flex-col items-start gap-3.5 text-sm 3xl:text-base">
                         <a
                             href={`mailto:${COMPANY_DETAILS.email}`}
                             className="break-all font-medium text-brand-text transition-colors hover:text-brand-primary"
@@ -102,7 +102,7 @@ export default function Footer() {
 
             {/* Bottom bar */}
             <div className="border-t border-slate-200">
-                <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+                <div className="site-container flex flex-col gap-2 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between 3xl:py-8 3xl:text-sm">
                     <p>
                         © {new Date().getFullYear()} {COMPANY_DETAILS.brandName}. Всички права запазени.
                     </p>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useId, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { COMPANY_DETAILS, SERVICES_OPTIONS } from "@/lib/company";
+import { COMPANY_DETAILS, SERVICES_OPTIONS, type ServiceId } from "@/lib/company";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 
 const emptySubscribe = () => () => { };
@@ -11,7 +11,7 @@ const emptySubscribe = () => () => { };
 interface QuoteRequestModalProps {
     label?: string;
     className?: string;
-    defaultService?: string;
+    defaultService?: ServiceId;
     isOpen?: boolean;
     onClose?: () => void;
 }
@@ -181,7 +181,9 @@ export default function QuoteRequestModal({
                 return undefined;
             }
             case "service":
-                if (!value) return "Моля, изберете услуга.";
+                if (!SERVICES_OPTIONS.some((service) => service.id === value)) {
+                    return "Моля, изберете услуга.";
+                }
                 return undefined;
             case "description":
                 if (!value.trim()) return "Моля, въведете описание на проекта.";
@@ -338,11 +340,11 @@ export default function QuoteRequestModal({
             {/* Single Centered Container - Header, Body & Footer all in ONE element */}
             <div
                 ref={modalContentRef}
-                className="relative flex flex-col w-[calc(100vw-1rem)] sm:w-[min(680px,calc(100vw-2rem))] max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] rounded-xl sm:rounded-2xl bg-white shadow-2xl border border-slate-200/90 overflow-hidden"
+                className="relative flex flex-col w-[calc(100vw-1rem)] sm:w-[min(680px,calc(100vw-2rem))] 2xl:w-[min(720px,calc(100vw-2rem))] max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] rounded-xl sm:rounded-2xl bg-white shadow-2xl border border-slate-200/90 overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* A. Compact Header (normal flex child, shrink-0) */}
-                <div className="flex shrink-0 items-start justify-between border-b border-slate-100 px-6 py-4 sm:px-7 sm:py-5 bg-white">
+                <div className="flex shrink-0 items-start justify-between border-b border-slate-100 px-4 py-3.5 sm:px-7 sm:py-5 bg-white">
                     <div className="pr-4">
                         <h2 id={modalTitleId} className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
                             Поискай оферта
@@ -402,7 +404,7 @@ export default function QuoteRequestModal({
                 ) : (
                     <form onSubmit={handleSubmit} noValidate className="flex flex-col flex-1 min-h-0">
                         {/* B. Scrollable Form Body (flex-1 min-h-0 overflow-y-auto) */}
-                        <div className="flex-1 overflow-y-auto px-6 py-5 sm:px-7 sm:py-6 overscroll-contain space-y-4">
+                        <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-7 sm:py-6 overscroll-contain space-y-4">
                             {/* Error Banner */}
                             {submitStatus === "error" && errorMessage && (
                                 <div
@@ -591,24 +593,32 @@ export default function QuoteRequestModal({
 
 
                             {turnstileSiteKey && (
-                                <div className="flex flex-col items-center gap-2">
-
-                                    <Turnstile
-                                        ref={turnstileRef}
-                                        siteKey={turnstileSiteKey}
-                                        onSuccess={(token) => {
-                                            console.log("Turnstile: token received");
-                                            setTurnstileToken(token);
-                                        }}
-                                        onExpire={() => {
-                                            console.warn("Turnstile: token expired");
-                                            setTurnstileToken(null);
-                                        }}
-                                        onError={(error) => {
-                                            console.error("Turnstile error:", error);
-                                            setTurnstileToken(null);
-                                        }}
-                                    />
+                                <div className="flex w-full max-w-full flex-col items-center gap-2 overflow-hidden">
+                                    <div className="max-[359px]:scale-[0.84] max-[359px]:origin-center">
+                                        <Turnstile
+                                            ref={turnstileRef}
+                                            siteKey={turnstileSiteKey}
+                                            options={{
+                                                appearance: "always",
+                                                execution: "render",
+                                                theme: "light",
+                                                size: "normal",
+                                                language: "bg",
+                                            }}
+                                            onSuccess={(token) => {
+                                                console.log("Turnstile: token received");
+                                                setTurnstileToken(token);
+                                            }}
+                                            onExpire={() => {
+                                                console.warn("Turnstile: token expired");
+                                                setTurnstileToken(null);
+                                            }}
+                                            onError={(error) => {
+                                                console.error("Turnstile error:", error);
+                                                setTurnstileToken(null);
+                                            }}
+                                        />
+                                    </div>
 
 
                                     {process.env.NODE_ENV === "development" && (
@@ -657,7 +667,7 @@ export default function QuoteRequestModal({
                         </div>
 
                         {/* C. Fixed Action Footer within Modal (shrink-0) */}
-                        <div className="border-t border-slate-100 bg-slate-50/90 px-6 py-3.5 sm:px-7 sm:py-4 gap-3">
+                        <div className="shrink-0 border-t border-slate-100 bg-slate-50/90 px-4 py-3 sm:px-7 sm:py-4 gap-3">
 
                             {/* Right: Actions */}
                             <div className="flex items-center justify-end gap-2.5">

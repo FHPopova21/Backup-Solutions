@@ -5,21 +5,21 @@ import { COMPANY_DETAILS } from "@/lib/company";
 
 export default function Contact() {
     return (
-        <section id="contact" className="bg-slate-900 py-20 lg:py-24">
-            <div className="mx-auto max-w-7xl px-6">
+        <section id="contact" className="bg-slate-900 py-16 sm:py-20 lg:py-24 2xl:py-28 3xl:py-36">
+            <div className="site-container">
                 {/* UPPER LEVEL */}
-                <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 lg:items-start">
+                <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 2xl:gap-20 3xl:gap-24 lg:items-start">
                     {/* Upper Left: Heading, Text & CTAs */}
-                    <div className="max-w-xl">
-                        <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-accent">
+                    <div className="max-w-xl 2xl:max-w-2xl 3xl:max-w-[65ch]">
+                        <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-accent 3xl:text-base">
                             Свържете се с нас
                         </p>
 
-                        <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                        <h2 className="mt-3 text-[clamp(1.875rem,2.4vw+1rem,3.5rem)] font-bold leading-tight tracking-tight text-white">
                             Нека обсъдим вашия проект.
                         </h2>
 
-                        <p className="mt-4 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+                        <p className="mt-4 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8 3xl:text-xl 3xl:leading-9">
                             Планирате нова инсталация, разширяване на мрежа или техническа поддръжка? Свържете се с нас за оферта или директна консултация.
                         </p>
 
@@ -30,7 +30,7 @@ export default function Contact() {
                             />
                             <a
                                 href={`mailto:${COMPANY_DETAILS.email}`}
-                                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-6 py-3.5 font-semibold text-white hover:border-slate-500 hover:bg-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-brand-accent"
+                                className="inline-flex max-w-full items-center gap-2 rounded-lg border border-slate-700 px-5 py-3.5 text-sm font-semibold text-white hover:border-slate-500 hover:bg-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-brand-accent sm:px-6 sm:text-base"
                             >
                                 <svg
                                     className="h-4 w-4 text-brand-accent"
@@ -52,7 +52,7 @@ export default function Contact() {
                     </div>
 
                     {/* Upper Right: Clean Direct Contact Info */}
-                    <div className="space-y-6 pt-4 lg:pt-0 lg:pl-10">
+                    <div className="space-y-6 pt-4 lg:pt-0 lg:pl-10 2xl:pl-14">
                         <div>
                             <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
                                 Бизнес имейл
@@ -93,7 +93,7 @@ export default function Contact() {
                 </div>
 
                 {/* LOWER LEVEL: Two Columns (Company Information & Google Maps) */}
-                <div className="mt-14 pt-14 border-t border-slate-800/80 grid grid-cols-1 gap-8 lg:grid-cols-2">
+                <div className="mt-14 pt-14 border-t border-slate-800/80 grid grid-cols-1 gap-8 lg:grid-cols-2 3xl:mt-20 3xl:pt-20 3xl:gap-12">
                     <CompanyDetails variant="dark" />
                     <LocationMap variant="dark" />
                 </div>

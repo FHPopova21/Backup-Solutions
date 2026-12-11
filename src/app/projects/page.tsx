@@ -22,17 +22,17 @@ const projects: Project[] = [];
 export default function ProjectsPage() {
     return (
         <main>
-            <section className="bg-white py-20 lg:py-28">
-                <div className="mx-auto max-w-7xl px-6">
-                    <p className="mb-5 text-sm font-semibold uppercase text-brand-primary">
+            <section className="bg-white py-16 sm:py-20 lg:py-28 2xl:py-32 3xl:py-40">
+                <div className="site-container">
+                    <p className="mb-5 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
                         Нашата работа
                     </p>
 
-                    <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
+                    <h1 className="text-[clamp(2rem,2.6vw+1rem,4.25rem)] font-bold tracking-tight text-slate-900">
                         Реализирани проекти
                     </h1>
 
-                    <p className="mt-6 max-w-2xl text-lg leading-8 text-brand-text">
+                    <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-brand-text sm:text-lg sm:leading-8 2xl:text-xl 3xl:text-2xl 3xl:leading-9">
                         Представяне на изпълнени решения в областта
                         на видеонаблюдението и комуникационната
                         инфраструктура.

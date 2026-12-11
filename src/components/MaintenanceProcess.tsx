@@ -24,16 +24,16 @@ const steps = [
 
 export default function MaintenanceProcess() {
     return (
-        <section className="bg-slate-50 py-20 lg:py-28">
-            <div className="mx-auto max-w-7xl px-6">
-                <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <section className="bg-slate-50 py-16 sm:py-20 lg:py-28 2xl:py-32 3xl:py-40">
+            <div className="site-container">
+                <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 2xl:gap-24 3xl:gap-28">
 
                     <div className="lg:sticky lg:top-24 lg:self-start">
-                        <p className="mb-4 text-sm font-semibold uppercase text-brand-primary">
+                        <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
                             Техническо обслужване
                         </p>
 
-                        <h2 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+                        <h2 className="text-[clamp(1.875rem,2vw+1rem,3.25rem)] font-bold tracking-tight text-slate-900">
                             Как може да бъде организирана поддръжката?
                         </h2>
 

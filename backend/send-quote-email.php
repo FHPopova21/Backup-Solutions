@@ -92,7 +92,8 @@ function sendQuoteEmail(array $quote): bool
             "video-surveillance" => "Видеонаблюдение",
             "networking" => "Изграждане на локални мрежи",
             "maintenance" => "Абонаментна поддръжка",
-            "equipment" => "Комуникационно оборудване"
+            "equipment" => "Комуникационно оборудване",
+            "iot" => "IoT и интелигентна автоматизация"
         ];
 
         $service = $serviceNames[$quote["service"]] ?? "Друга услуга";
