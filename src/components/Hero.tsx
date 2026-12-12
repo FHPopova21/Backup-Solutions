@@ -34,7 +34,7 @@ export default function Hero() {
                         работеща техническа среда.
                     </p>
 
-                    <div className="flex flex-wrap gap-3 sm:gap-4 3xl:gap-5">
+                    <div className="cta-group gap-3 sm:gap-4 3xl:gap-5">
                         <QuoteRequestModal
                             label="Поискай оферта"
                             className="rounded-lg bg-brand-primary px-6 py-3.5 font-semibold text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700 transition-colors focus-visible:outline-2 focus-visible:outline-brand-accent sm:px-7 sm:py-[18px] 2xl:px-8 3xl:px-9 3xl:py-5 3xl:text-lg"

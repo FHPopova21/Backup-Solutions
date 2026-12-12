@@ -23,7 +23,7 @@ export default function Contact() {
                             Планирате нова инсталация, разширяване на мрежа или техническа поддръжка? Свържете се с нас за оферта или директна консултация.
                         </p>
 
-                        <div className="mt-8 flex flex-wrap items-center gap-4">
+                        <div className="cta-group cta-group--wide mt-8 gap-4">
                             <QuoteRequestModal
                                 label="Поискай оферта"
                                 className="rounded-lg bg-brand-primary px-7 py-3.5 font-semibold text-white shadow-md hover:bg-blue-700 transition-colors focus-visible:outline-2 focus-visible:outline-brand-accent"

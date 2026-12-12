@@ -103,11 +103,6 @@ export default function MobileMenu({
                                                         onClick={closeMenu}
                                                         className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-brand-text hover:bg-slate-50 hover:text-brand-primary transition-colors"
                                                     >
-                                                        {service.icon && (
-                                                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-50 text-brand-primary">
-                                                                {service.icon}
-                                                            </div>
-                                                        )}
                                                         <div>
                                                             <span className="block font-medium text-slate-900">
                                                                 {service.title}

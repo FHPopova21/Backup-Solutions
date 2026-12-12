@@ -91,7 +91,7 @@ export default function AboutPage() {
                         </h2>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4">
+                    <div className="cta-group w-full gap-4 lg:w-auto">
                         <QuoteRequestModal
                             label="Поискай оферта"
                             className="rounded-lg bg-brand-primary px-6 py-3 font-semibold text-white shadow hover:bg-blue-700 transition-colors focus-visible:outline-2 focus-visible:outline-brand-accent"

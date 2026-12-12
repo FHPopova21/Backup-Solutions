@@ -384,7 +384,7 @@ export default function QuoteRequestModal({
                         <p className="mt-2 text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
                             Благодарим ви. Ще се запознаем с параметрите на вашия обект и ще се свържем с вас възможно най-скоро.
                         </p>
-                        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+                        <div className="cta-group mt-8 justify-center gap-3">
                             <button
                                 type="button"
                                 onClick={resetFormAndState}

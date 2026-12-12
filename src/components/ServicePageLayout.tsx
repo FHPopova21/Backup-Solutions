@@ -111,8 +111,8 @@ export default function ServicePageLayout({
             <section className="bg-white py-16 sm:py-20 lg:py-24 2xl:py-28 3xl:py-36">
                 <div className="site-container">
                     {overviewLayout === "side-by-side" && overviewImage ? (
-                        <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16">
-                            <div className="flex max-w-[65ch] flex-col justify-center">
+                        <div className="grid min-w-0 items-stretch gap-8 lg:grid-cols-2 lg:gap-16">
+                            <div className="flex min-w-0 max-w-[65ch] flex-col justify-center">
                                 <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
                                     За услугата
                                 </p>
@@ -132,7 +132,7 @@ export default function ServicePageLayout({
                                     </div>
                                 )}
                             </div>
-                            <div className="relative aspect-[4/3] min-h-[240px] overflow-hidden rounded-xl bg-slate-100 sm:min-h-[300px] lg:aspect-auto lg:min-h-[420px] 2xl:min-h-[480px] 3xl:min-h-[560px]">
+                            <div className="relative aspect-[4/3] min-w-0 w-full overflow-hidden rounded-xl bg-slate-100 sm:min-h-[300px] lg:aspect-auto lg:min-h-[420px] 2xl:min-h-[480px] 3xl:min-h-[560px]">
                                 <Image
                                     src={overviewImage}
                                     alt={overviewImageAlt ?? overviewTitle ?? "Илюстрация на услугата"}
@@ -152,9 +152,9 @@ export default function ServicePageLayout({
                                     {overviewTitleContent ?? overviewTitle ?? "Повече за услугата"}
                                 </h2>
                             </div>
-                            <div className={overviewImage ? "grid items-stretch gap-8 lg:grid-cols-2 lg:gap-16" : "max-w-3xl"}>
+                            <div className={overviewImage ? "grid min-w-0 items-stretch gap-8 lg:grid-cols-2 lg:gap-16" : "max-w-3xl"}>
                                 {overviewImage && (
-                                    <div className="relative aspect-[4/3] min-h-[240px] overflow-hidden rounded-xl bg-slate-100 sm:min-h-[300px] lg:aspect-auto lg:min-h-[420px] 2xl:min-h-[480px] 3xl:min-h-[560px]">
+                                    <div className="relative aspect-[4/3] min-w-0 w-full overflow-hidden rounded-xl bg-slate-100 sm:min-h-[300px] lg:aspect-auto lg:min-h-[420px] 2xl:min-h-[480px] 3xl:min-h-[560px]">
                                         <Image
                                             src={overviewImage}
                                             alt={overviewImageAlt ?? overviewTitle ?? "Илюстрация на услугата"}
@@ -164,7 +164,7 @@ export default function ServicePageLayout({
                                         />
                                     </div>
                                 )}
-                                <div className="flex max-w-[65ch] flex-col justify-center">
+                                <div className="flex min-w-0 max-w-[65ch] flex-col justify-center">
                                     <p className="text-lg leading-8 text-brand-text 3xl:text-xl 3xl:leading-9">
                                         {overview}
                                     </p>
