@@ -1,26 +1,25 @@
 
-import Image from "next/image";
+import ResponsiveImage from "./ResponsiveImage";
 
 export default function WhyChooseus() {
     return (
         <section className="bg-slate-50 py-16 sm:py-20 lg:py-28 2xl:py-32 3xl:py-40">
             <div className="site-container">
 
-                <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20 2xl:gap-24 3xl:gap-28">
+                <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 xl:gap-20 2xl:gap-24 3xl:gap-28 min-[160.0625rem]:gap-[clamp(4rem,4vw,8rem)]">
 
                     {/* Left - Image */}
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-200 lg:aspect-[5/4]">
-                        <Image
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-200 lg:aspect-[5/4] min-[160.0625rem]:aspect-[4/3]">
+                        <ResponsiveImage
                             src="/images/services/networking-technical.jpg"
                             alt="Проверка на мрежови връзки и комуникационно оборудване"
-                            fill
-                            sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 50vw, (max-width: 2399px) 760px, 1140px"
+                            sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 50vw, (max-width: 2560px) 760px, 42vw"
                             className="object-cover"
                         />
                     </div>
 
                     {/* Right - Content */}
-                    <div className="max-w-xl 2xl:max-w-2xl 3xl:max-w-[65ch]">
+                    <div className="max-w-xl 2xl:max-w-2xl 3xl:max-w-[65ch] min-[160.0625rem]:max-w-[72ch]">
                         <p className="mb-5 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
                             Цялостни технически решения
                         </p>

@@ -50,7 +50,7 @@ export default function Services() {
                     Цялостни решения за сигурност, свързаност и надеждна работа на вашата техническа инфраструктура.
                 </p>
 
-                <div className="grid auto-rows-fr grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-6 lg:gap-x-10 lg:gap-y-14 2xl:gap-x-12 2xl:gap-y-16 3xl:gap-x-16 3xl:gap-y-20 4xl:gap-x-20 4xl:gap-y-24">
+                <div className="grid auto-rows-fr grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-6 lg:gap-x-10 lg:gap-y-14 2xl:gap-x-12 2xl:gap-y-16 3xl:gap-x-16 3xl:gap-y-20 4xl:gap-x-20 4xl:gap-y-24 min-[160.0625rem]:gap-x-[clamp(3rem,2.2vw,5.5rem)] min-[160.0625rem]:gap-y-[clamp(4rem,3vw,6rem)]">
                     {services.map((service, index) => (
                     <div
                         key={service.id}

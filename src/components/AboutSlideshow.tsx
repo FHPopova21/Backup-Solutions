@@ -21,6 +21,9 @@ const slides = [
 
 export default function AboutSlideshow() {
     const [activeIndex, setActiveIndex] = useState(0);
+    const [loadedSlides, setLoadedSlides] = useState<Set<number>>(
+        () => new Set([0])
+    );
 
     useEffect(() => {
         // Respect reduced motion accessibility settings
@@ -32,20 +35,32 @@ export default function AboutSlideshow() {
             return;
         }
 
+        const nextIndex = (activeIndex + 1) % slides.length;
+        const preloadTimer = window.setTimeout(() => {
+            const preload = new window.Image();
+            preload.onload = () => {
+                setLoadedSlides((previous) => new Set(previous).add(nextIndex));
+            };
+            preload.src = slides[nextIndex].src;
+        }, 1200);
+
         const timer = window.setTimeout(() => {
             setActiveIndex(
                 (previous) => (previous + 1) % slides.length
             );
         }, 3000);
 
-        return () => window.clearTimeout(timer);
+        return () => {
+            window.clearTimeout(preloadTimer);
+            window.clearTimeout(timer);
+        };
     }, [activeIndex]);
 
     return (
         <div className="relative h-[240px] overflow-hidden rounded-xl bg-slate-100 sm:h-[340px] lg:h-[460px] 2xl:h-[540px] 3xl:h-[680px] 4xl:h-[760px]">
 
             {/* Smooth crossfade images */}
-            {slides.map((slide, index) => (
+            {slides.map((slide, index) => loadedSlides.has(index) ? (
                 <div
                     key={slide.src}
                     aria-hidden={index !== activeIndex}
@@ -64,7 +79,7 @@ export default function AboutSlideshow() {
                         loading={index === 0 ? undefined : "eager"}
                     />
                 </div>
-            ))}
+            ) : null)}
 
             {/* Minimal slide indicators */}
             <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1">

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ResponsiveImage from "@/components/ResponsiveImage";
 import type { Metadata } from "next";
 import {
     Building,
@@ -132,10 +132,9 @@ export default function IoTPage() {
                                 className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white"
                             >
                                 <div className="relative aspect-[16/10] bg-slate-100">
-                                    <Image
+                                    <ResponsiveImage
                                         src={solution.image}
                                         alt={solution.alt}
-                                        fill
                                         sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                                         className="object-cover"
                                         style={{
@@ -157,14 +156,11 @@ export default function IoTPage() {
                             </article>
                         ))}
                     </div>
-                    <p className="mt-6 text-sm leading-6 text-slate-500">
-                        Изображенията са илюстративни и не представят реално изпълнени от Backup Solutions проекти.
-                    </p>
                 </div>
             </section>
 
             <section className="bg-white py-16 sm:py-20 lg:py-24 2xl:py-28 3xl:py-36">
-                <div className="site-container grid gap-12 lg:grid-cols-2 lg:gap-16">
+                <div className="site-container grid gap-12 lg:grid-cols-2 lg:gap-16 min-[160.0625rem]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] min-[160.0625rem]:gap-[clamp(4rem,4vw,8rem)]">
                     <div>
                         <p className="mb-4 text-sm font-semibold uppercase text-brand-primary 3xl:text-base">
                             Подходящи за

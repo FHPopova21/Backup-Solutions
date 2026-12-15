@@ -1,19 +1,10 @@
 import QuoteRequestModal from "./QuoteRequestModal";
+import HeroVideo from "./HeroVideo";
 
 export default function Hero() {
     return (
         <section className="relative flex min-h-[clamp(520px,68svh,1080px)] items-center overflow-hidden bg-slate-900 py-16 sm:py-20 3xl:py-28">
-            <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-hidden="true"
-                className="absolute inset-0 z-0 h-full w-full object-cover object-center motion-reduce:hidden"
-            >
-                <source src="/videos/hero1.mp4" type="video/mp4" />
-            </video>
+            <HeroVideo />
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-slate-950/50 via-slate-950/60 to-slate-950/20"
