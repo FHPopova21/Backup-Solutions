@@ -1,7 +1,7 @@
 
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import ResponsiveImage from "./ResponsiveImage";
 
 type ServiceCardProps = {
     id: string;
@@ -26,11 +26,10 @@ export default function ServiceCard({
             >
                 {/* Image */}
                 <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-100">
-                    <Image
+                    <ResponsiveImage
                         src={image}
                         alt={title}
-                        fill
-                        sizes="(max-width: 767px) 100vw, (max-width: 1535px) 50vw, (max-width: 2399px) 760px, 1140px"
+                        sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, (max-width: 2560px) 33vw, 30vw"
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                 </div>

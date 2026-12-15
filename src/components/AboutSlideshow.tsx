@@ -2,7 +2,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import ResponsiveImage, { getResponsiveImageSet } from "./ResponsiveImage";
+
+const slideSizes = "(max-width: 640px) 100vw, (max-width: 1024px) 90vw, (max-width: 1535px) 1024px, (max-width: 2560px) 1400px, 40vw";
 
 const slides = [
     {
@@ -41,7 +43,14 @@ export default function AboutSlideshow() {
             preload.onload = () => {
                 setLoadedSlides((previous) => new Set(previous).add(nextIndex));
             };
-            preload.src = slides[nextIndex].src;
+            const responsiveSet = getResponsiveImageSet(slides[nextIndex].src);
+            if (responsiveSet) {
+                preload.sizes = slideSizes;
+                preload.srcset = responsiveSet.variants;
+                preload.src = responsiveSet.fallback;
+            } else {
+                preload.src = slides[nextIndex].src;
+            }
         }, 1200);
 
         const timer = window.setTimeout(() => {
@@ -69,14 +78,12 @@ export default function AboutSlideshow() {
                         : "opacity-0"
                         }`}
                 >
-                    <Image
+                    <ResponsiveImage
                         src={slide.src}
                         alt={slide.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, (max-width: 1535px) 1024px, (max-width: 2399px) 1400px, 1800px"
+                        sizes={slideSizes}
                         className="object-cover object-center"
                         priority={index === 0}
-                        loading={index === 0 ? undefined : "eager"}
                     />
                 </div>
             ) : null)}

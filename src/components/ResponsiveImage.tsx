@@ -30,7 +30,30 @@ const responsiveAssets: Record<
         height: 2581,
         widths: [480, 640, 960, 1280, 1600, 1920, 2400],
     },
+    "/images/services/networking.jpg": { width: 1290, height: 860, widths: [480, 640, 960, 1280] },
+    "/images/services/equipment.jpg": { width: 1290, height: 860, widths: [480, 640, 960, 1280] },
+    "/images/services/iot-smart-home-hero.webp": { width: 1200, height: 673, widths: [480, 640, 960, 1200] },
+    "/images/services/maintenance.jpg": { width: 1024, height: 738, widths: [480, 640, 960, 1024] },
+    "/images/services/surveillance.jpg": { width: 1290, height: 860, widths: [480, 640, 960, 1280] },
+    "/videos/hero-poster.jpg": { width: 1920, height: 1080, widths: [480, 640, 960, 1280, 1920] },
 };
+
+export function getResponsiveImageSet(src: string) {
+    const asset = responsiveAssets[src];
+    if (!asset) return null;
+
+    const variants = asset.widths
+        .filter((width) => width <= asset.width)
+        .map((width) => {
+            const path = `/images/optimized/${src.split("/").at(-1)?.replace(/\.[^.]+$/, "")}/${width}.webp`;
+            return `${path} ${width}w`;
+        })
+        .join(", ");
+    const fallbackWidth = asset.widths.filter((width) => width <= asset.width).at(-1) ?? asset.width;
+    const fallback = `/images/optimized/${src.split("/").at(-1)?.replace(/\.[^.]+$/, "")}/${fallbackWidth}.webp`;
+
+    return { ...asset, variants, fallback };
+}
 
 type ResponsiveImageProps = {
     src: string;
@@ -39,6 +62,8 @@ type ResponsiveImageProps = {
     className?: string;
     style?: CSSProperties;
     priority?: boolean;
+    onLoad?: React.ReactEventHandler<HTMLImageElement>;
+    onError?: React.ReactEventHandler<HTMLImageElement>;
 };
 
 export default function ResponsiveImage({
@@ -48,8 +73,10 @@ export default function ResponsiveImage({
     className,
     style,
     priority = false,
+    onLoad,
+    onError,
 }: ResponsiveImageProps) {
-    const asset = responsiveAssets[src];
+    const asset = getResponsiveImageSet(src);
 
     if (!asset) {
         return (
@@ -61,26 +88,28 @@ export default function ResponsiveImage({
                 priority={priority}
                 className={className}
                 style={style}
+                onLoad={onLoad}
+                onError={onError}
             />
         );
     }
 
-    const variants = asset.widths
-        .filter((width) => width < asset.width)
-        .map((width) => {
-            const outputWidth = Math.min(width, asset.width);
-            const path = `/images/optimized/${src.split("/").at(-1)?.replace(/\.[^.]+$/, "")}/${outputWidth}.webp`;
-            return `${path} ${outputWidth}w`;
-        })
-        .join(", ");
-    const fallbackWidth = Math.min(1280, asset.width);
-    const fallback = `/images/optimized/${src.split("/").at(-1)?.replace(/\.[^.]+$/, "")}/${fallbackWidth}.webp`;
-
     return (
-        <picture>
-            <source type="image/webp" srcSet={variants} sizes={sizes} />
+        <>
+            {priority && (
+                <link
+                    rel="preload"
+                    as="image"
+                    href={asset.fallback}
+                    imageSrcSet={asset.variants}
+                    imageSizes={sizes}
+                    fetchPriority="high"
+                />
+            )}
+            <picture>
+            <source type="image/webp" srcSet={asset.variants} sizes={sizes} />
             <img
-                src={fallback}
+                src={asset.fallback}
                 alt={alt}
                 width={asset.width}
                 height={asset.height}
@@ -90,7 +119,10 @@ export default function ResponsiveImage({
                 decoding="async"
                 className={`absolute inset-0 block h-full w-full ${className ?? ""}`}
                 style={style}
+                onLoad={onLoad}
+                onError={onError}
             />
-        </picture>
+            </picture>
+        </>
     );
 }

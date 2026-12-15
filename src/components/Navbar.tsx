@@ -52,10 +52,10 @@ export default function Navbar() {
                 {/* Logo */}
                 <Link href="/" className="shrink-0" aria-label="Backup Solutions - начало">
                     <Image
-                        src="/images/logo/logo.jpg"
+                        src="/images/optimized/logo/529.webp"
                         alt="Backup Solutions"
-                        width={200}
-                        height={200}
+                        width={529}
+                        height={126}
                         className="h-12 w-[145px] object-contain sm:h-14 sm:w-[165px] xl:w-[200px] 3xl:h-16 3xl:w-[230px] 4xl:h-[72px] 4xl:w-[260px]"
                         priority
                     />

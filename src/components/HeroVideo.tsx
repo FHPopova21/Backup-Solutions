@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import ResponsiveImage from "./ResponsiveImage";
 
 export default function HeroVideo() {
     const videoRef = useRef<HTMLVideoElement>(null);
+    const [posterLoaded, setPosterLoaded] = useState(false);
+    const [videoPlaying, setVideoPlaying] = useState(false);
 
     useEffect(() => {
         const video = videoRef.current;
@@ -14,6 +17,7 @@ export default function HeroVideo() {
         let pendingMetadataHandler: (() => void) | null = null;
 
         const updateVideo = () => {
+            if (!posterLoaded) return;
             if (reducedMotion.matches) {
                 video.pause();
                 if (pendingMetadataHandler) {
@@ -81,19 +85,32 @@ export default function HeroVideo() {
                 video.removeEventListener("loadedmetadata", pendingMetadataHandler);
             }
         };
-    }, []);
+    }, [posterLoaded]);
 
     return (
-        <video
-            ref={videoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster="/videos/hero-poster.jpg"
-            preload="none"
-            aria-hidden="true"
-            className="absolute inset-0 z-0 h-full w-full object-cover object-center"
-        />
+        <>
+            <ResponsiveImage
+                src="/videos/hero-poster.jpg"
+                alt=""
+                sizes="(max-width: 767px) max(100vw, clamp(924px, 121svh, 1920px)), 100vw"
+                priority
+                onLoad={() => setPosterLoaded(true)}
+                onError={() => setPosterLoaded(true)}
+                className="object-cover object-center"
+            />
+            <video
+                ref={videoRef}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden="true"
+                onPlaying={() => setVideoPlaying(true)}
+                onWaiting={() => setVideoPlaying(false)}
+                onPause={() => setVideoPlaying(false)}
+                className={`absolute inset-0 z-0 h-full w-full object-cover object-center transition-opacity duration-700 ${videoPlaying ? "opacity-100" : "opacity-0"} motion-reduce:transition-none`}
+            />
+        </>
     );
 }

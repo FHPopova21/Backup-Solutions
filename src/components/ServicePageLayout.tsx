@@ -70,7 +70,7 @@ export default function ServicePageLayout({
                     <ResponsiveImage
                         src={image}
                         alt=""
-                        sizes="100vw"
+                        sizes="(max-width: 767px) 180vw, 100vw"
                         priority={imagePriority}
                         className={`object-cover ${imagePosition === "right" ? "object-right" : "object-center"}`}
                     />
