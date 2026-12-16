@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import type { CSSProperties, Ref } from "react";
 
 const responsiveAssets: Record<
     string,
@@ -64,6 +64,7 @@ type ResponsiveImageProps = {
     priority?: boolean;
     onLoad?: React.ReactEventHandler<HTMLImageElement>;
     onError?: React.ReactEventHandler<HTMLImageElement>;
+    imageRef?: Ref<HTMLImageElement>;
 };
 
 export default function ResponsiveImage({
@@ -75,6 +76,7 @@ export default function ResponsiveImage({
     priority = false,
     onLoad,
     onError,
+    imageRef,
 }: ResponsiveImageProps) {
     const asset = getResponsiveImageSet(src);
 
@@ -90,6 +92,7 @@ export default function ResponsiveImage({
                 style={style}
                 onLoad={onLoad}
                 onError={onError}
+                ref={imageRef}
             />
         );
     }
@@ -121,6 +124,7 @@ export default function ResponsiveImage({
                 style={style}
                 onLoad={onLoad}
                 onError={onError}
+                ref={imageRef}
             />
             </picture>
         </>

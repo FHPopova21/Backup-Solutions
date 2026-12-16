@@ -5,8 +5,17 @@ import ResponsiveImage from "./ResponsiveImage";
 
 export default function HeroVideo() {
     const videoRef = useRef<HTMLVideoElement>(null);
+    const posterRef = useRef<HTMLImageElement>(null);
     const [posterLoaded, setPosterLoaded] = useState(false);
     const [videoPlaying, setVideoPlaying] = useState(false);
+
+    useEffect(() => {
+        // The image may finish loading before React hydrates and attaches onLoad.
+        // complete is also true for failed images, which should release the gate.
+        if (posterRef.current?.complete) {
+            setPosterLoaded(true);
+        }
+    }, []);
 
     useEffect(() => {
         const video = videoRef.current;
@@ -15,6 +24,29 @@ export default function HeroVideo() {
         if (!video) return;
 
         let pendingMetadataHandler: (() => void) | null = null;
+
+        const waitForMetadata = (
+            nextSource: string,
+            resumeAt: number,
+            shouldResume: boolean
+        ) => {
+            if (pendingMetadataHandler) {
+                video.removeEventListener("loadedmetadata", pendingMetadataHandler);
+            }
+
+            const handleMetadata = () => {
+                video.removeEventListener("loadedmetadata", handleMetadata);
+                if (video.getAttribute("src") !== nextSource) return;
+                pendingMetadataHandler = null;
+                if (Number.isFinite(resumeAt) && video.duration > 0) {
+                    video.currentTime = Math.min(resumeAt, video.duration);
+                }
+                if (shouldResume) void video.play().catch(() => undefined);
+            };
+
+            pendingMetadataHandler = handleMetadata;
+            video.addEventListener("loadedmetadata", handleMetadata, { once: true });
+        };
 
         const updateVideo = () => {
             if (!posterLoaded) return;
@@ -35,33 +67,26 @@ export default function HeroVideo() {
                 ? "/videos/hero-mobile.mp4"
                 : "/videos/hero-desktop.mp4";
 
-            // MediaQueryList only fires at the breakpoint, and this guard
-            // prevents reloading the same rendition on repeated updates.
-            if (video.getAttribute("src") === nextSource) return;
-
-            if (pendingMetadataHandler) {
-                video.removeEventListener("loadedmetadata", pendingMetadataHandler);
-            }
-
+            // Reuse a stable rendition, but restore its metadata listener if
+            // Strict Mode cleanup removed it before metadata became available.
             const resumeAt = video.currentTime;
             const shouldResume = video.autoplay || !video.paused;
-            const handleMetadata = () => {
-                video.removeEventListener("loadedmetadata", handleMetadata);
-                if (video.getAttribute("src") !== nextSource) return;
-                pendingMetadataHandler = null;
-                if (Number.isFinite(resumeAt) && video.duration > 0) {
-                    video.currentTime = Math.min(resumeAt, video.duration);
+            if (video.getAttribute("src") === nextSource) {
+                if (pendingMetadataHandler) return;
+                if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+                    if (shouldResume) void video.play().catch(() => undefined);
+                } else {
+                    waitForMetadata(nextSource, resumeAt, shouldResume);
                 }
-                if (shouldResume) void video.play().catch(() => undefined);
-            };
+                return;
+            }
 
-            pendingMetadataHandler = handleMetadata;
-            video.addEventListener("loadedmetadata", handleMetadata, { once: true });
+            waitForMetadata(nextSource, resumeAt, shouldResume);
             video.src = nextSource;
             video.load();
 
             if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
-                handleMetadata();
+                pendingMetadataHandler?.();
             }
         };
 
@@ -94,6 +119,7 @@ export default function HeroVideo() {
                 alt=""
                 sizes="(max-width: 767px) max(100vw, clamp(924px, 121svh, 1920px)), 100vw"
                 priority
+                imageRef={posterRef}
                 onLoad={() => setPosterLoaded(true)}
                 onError={() => setPosterLoaded(true)}
                 className="object-cover object-center"
